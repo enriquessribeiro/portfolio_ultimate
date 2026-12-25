@@ -16,6 +16,7 @@
 <script src="../main.js" defer></script>
 <script src="../chat.js" defer></script>
 <script src="../contact.js" defer></script>
+<script src="../stats.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -145,7 +146,7 @@
 </section>
 </main>
 
-<footer class="wrap"><span>Enrique Ribeiro</span><a href="#top">Back to top</a><span lang="en">There is no spoon.</span></footer>
+<footer class="wrap"><span>Enrique Ribeiro</span><a href="#top">Back to top</a><span lang="en">There is no spoon.</span><p>This site counts visits without cookies and without storing your IP address.</p></footer>
 
 <div class="float">
 <a id="to-top" class="button" href="#top" aria-label="Back to top" title="Back to top" hidden><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M10 18V3M3.5 9.5 10 3l6.5 6.5"/></svg></a>
@@ -161,9 +162,9 @@
   <form id="chat-form">
     <label for="chat-input">Your question</label>
     <div><textarea id="chat-input" rows="2" maxlength="500" placeholder="Type your question"></textarea><button id="chat-send" type="submit">Send</button></div>
-    <p>Answers come from Google Gemini and may contain mistakes. Don’t send personal data.</p>
+    <p>Answers come from Google Gemini and may contain mistakes. The chat is saved for 30 days so I can improve the assistant. Don’t send personal data.</p>
   </form>
 </section>
-<script type="application/json" id="chat-text">{"lang":"en","open":["Ask","about me"],"title":"Ask about Enrique","close":"Close","reset":"Clear","send":"Send","retry":"Try again","label":"Your question","placeholder":"Type your question","you":"You","bot":"Assistant","thinking":"Writing…","hello":"Hi! I’m an AI assistant, and I answer from what’s on this site. Describe your job opening or project, or pick a question.","asks":["Which technologies does he work with?","What does he do at Colégio Panorama?","I have a project. Can he help?"],"note":"Answers come from Google Gemini and may contain mistakes. Don’t send personal data.","errors":{"unavailable":"I couldn’t answer just now. Try again or write to enriquesalesenriquesales@gmail.com.","busy":"The assistant is getting too many questions right now. Try again in a minute.","too_many":"You’ve reached the question limit for now. Come back in 5 minutes or write to enriquesalesenriquesales@gmail.com.","not_configured":"The assistant is off at the moment. Write to enriquesalesenriquesales@gmail.com.","blocked":"I can’t answer that one. Try another question about Enrique’s work.","invalid":"I didn’t get that. Write a question of up to 500 characters."}}</script>
+<script type="application/json" id="chat-text">{"lang":"en","open":["Ask","about me"],"title":"Ask about Enrique","close":"Close","reset":"Clear","send":"Send","retry":"Try again","label":"Your question","placeholder":"Type your question","you":"You","bot":"Assistant","thinking":"Writing…","hello":"Hi! I’m an AI assistant, and I answer from what’s on this site. Describe your job opening or project, or pick a question.","asks":["Which technologies does he work with?","What does he do at Colégio Panorama?","I have a project. Can he help?"],"note":"Answers come from Google Gemini and may contain mistakes. The chat is saved for 30 days so I can improve the assistant. Don’t send personal data.","errors":{"unavailable":"I couldn’t answer just now. Try again or write to enriquesalesenriquesales@gmail.com.","busy":"The assistant is getting too many questions right now. Try again in a minute.","too_many":"You’ve reached the question limit for now. Come back in 5 minutes or write to enriquesalesenriquesales@gmail.com.","not_configured":"The assistant is off at the moment. Write to enriquesalesenriquesales@gmail.com.","blocked":"I can’t answer that one. Try another question about Enrique’s work.","invalid":"I didn’t get that. Write a question of up to 500 characters."}}</script>
 </body>
 </html>

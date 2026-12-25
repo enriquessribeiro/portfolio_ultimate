@@ -28,6 +28,7 @@ export const pt = {
   play: 'Retomar animação',
   profiles: { title: 'Perfis e currículo', github: 'Ver meus projetos', linkedin: 'Ver meu perfil', cvPt: ['Currículo', 'Baixar PDF em português'], cvEn: ['Resume', 'Baixar PDF em inglês'] },
   toTop: 'Voltar ao topo',
+  privacy: 'Este site conta acessos sem usar cookies nem guardar seu IP.',
   hero: {
     title: 'Enrique Ribeiro, Software Engineer & AI',
     text: 'Transformo processos manuais em sistemas e automações. Estudo Engenharia de Computação no IFPB e trabalho com desenvolvimento e TI no Colégio Panorama, em Campina Grande, PB.',
@@ -141,7 +142,7 @@ export const pt = {
     you: 'Você', bot: 'Assistente', thinking: 'Escrevendo…',
     hello: 'Oi! Sou um assistente de IA e respondo com base no que está neste site. Descreva sua vaga ou projeto, ou escolha uma pergunta.',
     asks: ['Com quais tecnologias ele trabalha?', 'O que ele faz no Colégio Panorama?', 'Tenho um projeto. Ele pode ajudar?'],
-    note: 'Respostas do Google Gemini, que podem conter erros. Não envie dados pessoais.',
+    note: 'Respostas do Google Gemini, que podem conter erros. A conversa fica salva por 30 dias para eu melhorar o assistente. Não envie dados pessoais.',
     errors: {
       unavailable: `Não consegui responder agora. Tente de novo ou escreva para ${site.email}.`,
       busy: 'O assistente recebeu perguntas demais agora. Tente de novo em um minuto.',
@@ -164,6 +165,7 @@ export const en = {
   play: 'Resume animation',
   profiles: { title: 'Profiles and resume', github: 'See my projects', linkedin: 'See my profile', cvPt: ['Currículo', 'Download PDF in Portuguese'], cvEn: ['Resume', 'Download PDF in English'] },
   toTop: 'Back to top',
+  privacy: 'This site counts visits without cookies and without storing your IP address.',
   hero: {
     title: 'Enrique Ribeiro, Software Engineer & AI',
     text: 'I turn manual processes into software and automation. I study Computer Engineering at IFPB and work in software development and IT at Colégio Panorama, a school in Campina Grande, Brazil.',
@@ -277,7 +279,7 @@ export const en = {
     you: 'You', bot: 'Assistant', thinking: 'Writing…',
     hello: 'Hi! I’m an AI assistant, and I answer from what’s on this site. Describe your job opening or project, or pick a question.',
     asks: ['Which technologies does he work with?', 'What does he do at Colégio Panorama?', 'I have a project. Can he help?'],
-    note: 'Answers come from Google Gemini and may contain mistakes. Don’t send personal data.',
+    note: 'Answers come from Google Gemini and may contain mistakes. The chat is saved for 30 days so I can improve the assistant. Don’t send personal data.',
     errors: {
       unavailable: `I couldn’t answer just now. Try again or write to ${site.email}.`,
       busy: 'The assistant is getting too many questions right now. Try again in a minute.',

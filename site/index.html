@@ -16,6 +16,7 @@
 <script src="main.js" defer></script>
 <script src="chat.js" defer></script>
 <script src="contact.js" defer></script>
+<script src="stats.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Pular para o conteúdo</a>
@@ -145,7 +146,7 @@
 </section>
 </main>
 
-<footer class="wrap"><span>Enrique Ribeiro</span><a href="#top">Voltar ao topo</a><span lang="en">There is no spoon.</span></footer>
+<footer class="wrap"><span>Enrique Ribeiro</span><a href="#top">Voltar ao topo</a><span lang="en">There is no spoon.</span><p>Este site conta acessos sem usar cookies nem guardar seu IP.</p></footer>
 
 <div class="float">
 <a id="to-top" class="button" href="#top" aria-label="Voltar ao topo" title="Voltar ao topo" hidden><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M10 18V3M3.5 9.5 10 3l6.5 6.5"/></svg></a>
@@ -161,9 +162,9 @@
   <form id="chat-form">
     <label for="chat-input">Sua pergunta</label>
     <div><textarea id="chat-input" rows="2" maxlength="500" placeholder="Escreva sua pergunta"></textarea><button id="chat-send" type="submit">Enviar</button></div>
-    <p>Respostas do Google Gemini, que podem conter erros. Não envie dados pessoais.</p>
+    <p>Respostas do Google Gemini, que podem conter erros. A conversa fica salva por 30 dias para eu melhorar o assistente. Não envie dados pessoais.</p>
   </form>
 </section>
-<script type="application/json" id="chat-text">{"lang":"pt","open":["Perguntar","sobre mim"],"title":"Pergunte sobre o Enrique","close":"Fechar","reset":"Limpar","send":"Enviar","retry":"Tentar de novo","label":"Sua pergunta","placeholder":"Escreva sua pergunta","you":"Você","bot":"Assistente","thinking":"Escrevendo…","hello":"Oi! Sou um assistente de IA e respondo com base no que está neste site. Descreva sua vaga ou projeto, ou escolha uma pergunta.","asks":["Com quais tecnologias ele trabalha?","O que ele faz no Colégio Panorama?","Tenho um projeto. Ele pode ajudar?"],"note":"Respostas do Google Gemini, que podem conter erros. Não envie dados pessoais.","errors":{"unavailable":"Não consegui responder agora. Tente de novo ou escreva para enriquesalesenriquesales@gmail.com.","busy":"O assistente recebeu perguntas demais agora. Tente de novo em um minuto.","too_many":"Você chegou ao limite de perguntas por enquanto. Volte em 5 minutos ou escreva para enriquesalesenriquesales@gmail.com.","not_configured":"O assistente está desligado no momento. Escreva para enriquesalesenriquesales@gmail.com.","blocked":"Não posso responder a essa pergunta. Tente outra sobre o trabalho do Enrique.","invalid":"Não entendi a mensagem. Escreva uma pergunta de até 500 caracteres."}}</script>
+<script type="application/json" id="chat-text">{"lang":"pt","open":["Perguntar","sobre mim"],"title":"Pergunte sobre o Enrique","close":"Fechar","reset":"Limpar","send":"Enviar","retry":"Tentar de novo","label":"Sua pergunta","placeholder":"Escreva sua pergunta","you":"Você","bot":"Assistente","thinking":"Escrevendo…","hello":"Oi! Sou um assistente de IA e respondo com base no que está neste site. Descreva sua vaga ou projeto, ou escolha uma pergunta.","asks":["Com quais tecnologias ele trabalha?","O que ele faz no Colégio Panorama?","Tenho um projeto. Ele pode ajudar?"],"note":"Respostas do Google Gemini, que podem conter erros. A conversa fica salva por 30 dias para eu melhorar o assistente. Não envie dados pessoais.","errors":{"unavailable":"Não consegui responder agora. Tente de novo ou escreva para enriquesalesenriquesales@gmail.com.","busy":"O assistente recebeu perguntas demais agora. Tente de novo em um minuto.","too_many":"Você chegou ao limite de perguntas por enquanto. Volte em 5 minutos ou escreva para enriquesalesenriquesales@gmail.com.","not_configured":"O assistente está desligado no momento. Escreva para enriquesalesenriquesales@gmail.com.","blocked":"Não posso responder a essa pergunta. Tente outra sobre o trabalho do Enrique.","invalid":"Não entendi a mensagem. Escreva uma pergunta de até 500 caracteres."}}</script>
 </body>
 </html>

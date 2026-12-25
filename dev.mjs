@@ -8,6 +8,9 @@ import { Readable } from 'node:stream';
 import { parseEnv } from 'node:util';
 import { POST as chat } from './api/chat.js';
 import { POST as contact } from './api/contact.js';
+import { POST as visit } from './api/visit.js';
+import { POST as logs } from './api/logs.js';
+import { logReady } from './log.mjs';
 
 const here = fileURLToPath(new URL('.', import.meta.url));
 const root = join(here, 'site');
@@ -19,7 +22,7 @@ function loadEnv() {
   try { Object.assign(process.env, parseEnv(readFileSync(join(here, '.env'), 'utf8'))); } catch { /* sem .env */ }
 }
 
-const routes = { '/api/chat': chat, '/api/contact': contact };
+const routes = { '/api/chat': chat, '/api/contact': contact, '/api/visit': visit, '/api/logs': logs };
 
 async function api(req, res, handler) {
   if (req.method !== 'POST') return res.writeHead(405).end();
@@ -31,7 +34,7 @@ async function api(req, res, handler) {
   const response = await handler(request);
   res.writeHead(response.status, Object.fromEntries(response.headers));
   try {
-    for await (const part of response.body) res.write(part);
+    for await (const part of response.body || []) res.write(part);
     res.end();
   } catch { res.destroy(); }
 }
@@ -55,4 +58,5 @@ createServer((req, res) => {
   console.log(`Site em http://localhost:${port}`);
   console.log(process.env.GEMINI_API_KEY ? 'Chat: chave encontrada.' : 'Chat: falta colar a GEMINI_API_KEY no arquivo .env.');
   console.log(process.env.RESEND_API_KEY ? 'Formulário: chave encontrada.' : 'Formulário: falta colar a RESEND_API_KEY no arquivo .env.');
+  console.log(logReady() ? `Registros: banco encontrado. Painel em http://localhost:${port}/painel/` : 'Registros: desligados, falta o banco no arquivo .env.');
 });

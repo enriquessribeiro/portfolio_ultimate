@@ -129,6 +129,7 @@ li::marker { color: var(--phosphor); }
 #copy:hover { color: var(--phosphor); }
 #copied { color: var(--phosphor); }
 footer { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 24px; padding-block: 28px 150px; color: var(--soft); }
+footer p { flex-basis: 100%; font-size: 15px; }
 footer a { display: inline-flex; align-items: center; min-height: 44px; }
 
 /* conversa */

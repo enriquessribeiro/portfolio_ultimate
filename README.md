@@ -31,10 +31,12 @@ Requer Node.js 22 ou mais recente.
 | `site/chat.js` | Janela da conversa |
 | `api/chat.js` | Função de servidor: validação, limite de uso e chamada ao Gemini |
 | `api/contact.js` | Formulário de contato: checagem do domínio do e-mail e envio pelo Resend |
+| `log.mjs`, `api/visit.js` | Registro de perguntas e contagem de acessos, sem cookies nem IP |
+| `site/painel/`, `api/logs.js` | Painel de registros, com senha |
 | `assistant.mjs` | Regras e fatos que o assistente recebe |
 
 ## Publicação
 
-Importe o repositório na Vercel e cadastre `GEMINI_API_KEY` e `RESEND_API_KEY` nas variáveis de ambiente. O `vercel.json` já traz o resto.
+Importe o repositório na Vercel e cadastre `GEMINI_API_KEY` e `RESEND_API_KEY` nas variáveis de ambiente. Para os registros, conecte um Redis da Upstash pela aba Storage e cadastre `ADMIN_PASSWORD`; o painel fica em `/painel/`. O `vercel.json` já traz o resto.
 
 Desenvolvido com o Claude Code. Fontes M PLUS 1 e M PLUS 1 Code sob a licença OFL.

@@ -46,6 +46,7 @@ ${absolute}
 <script src="${root}main.js" defer></script>
 <script src="${root}chat.js" defer></script>
 <script src="${root}contact.js" defer></script>
+<script src="${root}stats.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">${e(t.skip)}</a>
@@ -152,7 +153,7 @@ ${absolute}
 </section>
 </main>
 
-<footer class="wrap"><span>${e(site.name)}</span><a href="#top">${e(t.toTop)}</a><span lang="en">There is no spoon.</span></footer>
+<footer class="wrap"><span>${e(site.name)}</span><a href="#top">${e(t.toTop)}</a><span lang="en">There is no spoon.</span><p>${e(t.privacy)}</p></footer>
 
 <div class="float">
 <a id="to-top" class="button" href="#top" aria-label="${e(t.toTop)}" title="${e(t.toTop)}" hidden><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M10 18V3M3.5 9.5 10 3l6.5 6.5"/></svg></a>

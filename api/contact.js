@@ -3,6 +3,7 @@ import { Resolver } from 'node:dns/promises';
 import { domainToASCII } from 'node:url';
 import { site } from '../content.mjs';
 import { clientIp, createLimiter, fail, sameOrigin } from '../server.mjs';
+import { count } from '../log.mjs';
 
 const EMAIL = /^[^\s@<>()[\]\\,;:"]{1,64}@[^\s@<>()[\]\\,;:"]+\.[^\s@<>()[\]\\,;:".]{2,}$/;
 const TOPICS = { job: 'Vaga', project: 'Projeto' };
@@ -61,7 +62,10 @@ export async function POST(request, checkDomain = acceptsMail) {
         text: `${message}\n\n---\nDe: ${email}\nEnviado pelo formulário do portfólio. Responda este e-mail para falar com a pessoa.`,
       }),
     });
-    if (response.ok) return Response.json({ ok: true });
+    if (response.ok) {
+      await count(['message']);
+      return Response.json({ ok: true });
+    }
     const error = await response.json().catch(() => ({}));
     console.error(`[contato] Resend respondeu ${response.status} (${error.name || 'sem código'}): ${error.message || ''}`);
   } catch (error) {

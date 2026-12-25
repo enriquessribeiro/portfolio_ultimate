@@ -2,6 +2,7 @@
 // A chave do Gemini só existe aqui: o navegador nunca a recebe.
 import { buildInstructions } from '../assistant.mjs';
 import { clientIp, createLimiter, fail, sameOrigin } from '../server.mjs';
+import { saveQuestion } from '../log.mjs';
 
 const API = 'https://generativelanguage.googleapis.com/v1beta/interactions?alt=sse';
 const MAX_MESSAGE = 500; // caracteres por pergunta
@@ -62,10 +63,10 @@ async function* readText(stream) {
 const BLOCKED = new Set(['safety', 'recitation', 'language', 'prohibited_content', 'spii', 'blocklist', 'content_blocked']);
 
 function translate(code, status) {
-  if (BLOCKED.has(code)) return fail(422, 'blocked');
-  if (status === 429 || ['rate_limit_exceeded', 'quota_exceeded', 'too_many_requests'].includes(code)) return fail(429, 'busy');
-  if (status === 401 || status === 403 || code === 'authentication') return fail(503, 'not_configured');
-  return fail(502, 'unavailable');
+  if (BLOCKED.has(code)) return [422, 'blocked'];
+  if (status === 429 || ['rate_limit_exceeded', 'quota_exceeded', 'too_many_requests'].includes(code)) return [429, 'busy'];
+  if (status === 401 || status === 403 || code === 'authentication') return [503, 'not_configured'];
+  return [502, 'unavailable'];
 }
 
 export async function POST(request) {
@@ -85,6 +86,10 @@ export async function POST(request) {
 
   if (limited(clientIp(request))) return fail(429, 'too_many');
 
+  let answer = '';
+  const record = (status) => saveQuestion({ question: input.messages.at(-1).text, answer, lang: input.lang, status });
+  const refuse = async ([status, code]) => { await record(code); return fail(status, code); };
+
   let response;
   try {
     response = await fetch(API, {
@@ -102,7 +107,7 @@ export async function POST(request) {
     });
   } catch (error) {
     console.error('[chat] sem resposta do Gemini:', error.name);
-    return fail(502, 'unavailable');
+    return refuse([502, 'unavailable']);
   }
 
   if (!response.ok) {
@@ -111,9 +116,9 @@ export async function POST(request) {
     // Chave errada chega como 400, sem um código próprio.
     if (/api key not valid/i.test(error?.message || '')) {
       console.error('[chat] A GEMINI_API_KEY foi recusada. Confira a chave no arquivo .env.');
-      return fail(503, 'not_configured');
+      return refuse([503, 'not_configured']);
     }
-    return translate(error?.code, response.status);
+    return refuse(translate(error?.code, response.status));
   }
 
   // Espera o primeiro trecho antes de responder, para que um erro inicial vire um código HTTP.
@@ -123,9 +128,10 @@ export async function POST(request) {
     first = await text.next();
   } catch (error) {
     console.error(`[chat] erro do Gemini (${error.code || error.name}): ${error.message}`);
-    return translate(error.code);
+    return refuse(translate(error.code));
   }
-  if (first.done) return fail(502, 'unavailable');
+  if (first.done) return refuse([502, 'unavailable']);
+  answer = first.value;
 
   const encoder = new TextEncoder();
   const body = new ReadableStream({
@@ -133,14 +139,23 @@ export async function POST(request) {
     async pull(controller) {
       try {
         const { value, done } = await text.next();
-        if (done) controller.close();
-        else controller.enqueue(encoder.encode(value));
+        if (done) {
+          await record('ok');
+          controller.close();
+          return;
+        }
+        answer += value;
+        controller.enqueue(encoder.encode(value));
       } catch (error) {
         console.error(`[chat] resposta interrompida (${error.code || error.name})`);
+        await record('interrupted');
         controller.error(error);
       }
     },
-    cancel() { return text.return(); },
+    async cancel() {
+      await record('interrupted');
+      await text.return();
+    },
   });
   return new Response(body, { headers: { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'no-store', 'X-Accel-Buffering': 'no' } });
 }

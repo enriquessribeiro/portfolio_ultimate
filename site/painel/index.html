@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Painel do portfólio</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="painel.css">
+<script src="painel.js" defer></script>
+</head>
+<body>
+<main class="wrap">
+  <header>
+    <h1>Painel</h1>
+    <a href="../">Ver o site</a>
+    <button id="refresh" type="button" hidden>Atualizar</button>
+    <button id="leave" type="button" hidden>Sair</button>
+  </header>
+
+  <form id="enter">
+    <label for="password">Senha</label>
+    <div><input id="password" type="password" autocomplete="current-password" required><button class="button" type="submit"><strong>Entrar</strong></button></div>
+  </form>
+  <p id="notice" role="status"></p>
+
+  <div id="data" hidden>
+    <div id="range" role="group" aria-label="Período">
+      <button type="button" data-days="1">Hoje</button><button type="button" data-days="7">7 dias</button><button type="button" data-days="30">30 dias</button>
+    </div>
+    <dl id="totals"></dl>
+
+    <section id="daily">
+      <h2>Visitas por dia</h2>
+      <p id="readout"></p>
+      <div id="chart"></div>
+      <details><summary>Ver em tabela</summary><table><thead><tr><th>Dia</th><th>Visitas</th><th>Páginas</th><th>Perguntas</th></tr></thead><tbody id="table"></tbody></table></details>
+    </section>
+
+    <section id="lists"></section>
+
+    <section>
+      <h2>Perguntas ao assistente</h2>
+      <div id="questions"></div>
+    </section>
+  </div>
+</main>
+</body>
+</html>
