@@ -14,6 +14,7 @@
 <link rel="preload" href="../fonts/mplus1-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../style.css">
 <script src="../main.js" defer></script>
+<script src="../chat.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -33,11 +34,18 @@
     </div>
     <div class="choice">
       <p>What brings you here?</p>
-      <a class="pill red" href="#experience"><strong>I have a job opening</strong> <span>See my experience</span></a>
-      <a class="pill blue" href="#projects"><strong>I have a project</strong> <span>See what I’ve built</span></a>
+      <a class="button" href="#experience"><strong>I have a job opening</strong> <span>See my experience</span></a>
+      <a class="button" href="#projects"><strong>I have a project</strong> <span>See what I’ve built</span></a>
     </div>
   </div>
   <button id="toggle" type="button" hidden data-pause="Pause animation" data-play="Resume animation">Pause animation</button>
+</section>
+
+<section class="wrap profiles" aria-label="Profiles and resume">
+  <a href="https://github.com/enriquessribeiro"><strong>GitHub</strong><span>See my projects</span></a>
+  <a href="https://www.linkedin.com/in/enriquessribeiro"><strong>LinkedIn</strong><span>See my profile</span></a>
+  <a href="../cv/Enrique_Ribeiro_Resume.pdf" download><strong lang="en">Resume</strong><span>Download PDF in English</span></a>
+  <a href="../cv/Curriculo_Enrique_Ribeiro.pdf" download><strong lang="pt-BR">Currículo</strong><span>Download PDF in Portuguese</span></a>
 </section>
 
 <section class="wrap block" id="projects">
@@ -68,18 +76,19 @@
       <p class="stack">React, TypeScript, Three.js, Tailwind, Supabase, PostgreSQL, Playwright</p>
     </div>
   </article>
-  <div class="more"><article>
-    <h3>Nanami</h3>
-    <p>Full-stack store with a product catalog, WhatsApp checkout and its own admin dashboard, with login and photo uploads.</p>
-    <p class="stack">React, Vite, Tailwind, Express, SQLite, Docker</p>
-    <p class="links"><a href="https://github.com/enriquessribeiro/nanami-site" aria-label="View code: Nanami">View code</a></p>
-  </article><article>
-    <h3>NaveHub</h3>
-    <p>Study platform with practice questions, essay writing and a performance dashboard for students.</p>
-    <p class="stack">React, TypeScript, Supabase, Express, Prisma, PostgreSQL</p>
-    <p class="links"><a href="https://navehubfe.vercel.app" aria-label="Open site: NaveHub">Open site</a><a href="https://github.com/enriquessribeiro/navehub_fe" aria-label="Frontend code: NaveHub">Frontend code</a><a href="https://github.com/enriquessribeiro/navehub_backend" aria-label="Backend code: NaveHub">Backend code</a></p>
-  </article></div>
-  <p class="links"><a href="https://github.com/enriquessribeiro?tab=repositories">See everything on GitHub</a></p>
+  <article class="ai-demo">
+    <div>
+      <h3>AI assistant</h3>
+      <p class="context">Built into this site with the Gemini API</p>
+      <p>A chatbot that answers recruiters and clients about my work, in English and Portuguese. Pick a question and try it now:</p>
+      <div class="asks"><button type="button" data-ask>Which technologies does he work with?</button><button type="button" data-ask>What does he do at Colégio Panorama?</button><button type="button" data-ask>I have a project. Can he help?</button></div>
+    </div>
+    <div class="how">
+      <ul><li>Answers from the site’s content and points to my email when it doesn’t know</li><li>The API key stays on the server, and replies appear as they are written</li><li>Per-visitor usage limit, error handling and automated tests</li></ul>
+      <p class="stack">JavaScript, Node.js, Gemini API, Claude Code</p>
+    </div>
+  </article>
+  <p class="links all"><a href="https://github.com/enriquessribeiro?tab=repositories">See everything on GitHub</a></p>
 </section>
 
 <section class="field" id="experience">
@@ -100,7 +109,7 @@
 
 <section class="wrap block" id="skills">
   <h2>Skills</h2>
-  <dl class="skills"><div><dt>Languages</dt><dd>Python, JavaScript, TypeScript, SQL</dd></div><div><dt>Frontend</dt><dd>React, Vite, Tailwind CSS, Three.js, HTML, CSS</dd></div><div><dt>Backend</dt><dd>Node.js, Express, FastAPI, Flask, Prisma, REST APIs</dd></div><div><dt>Data</dt><dd>PostgreSQL, SQLite, Supabase, Pandas, NumPy, Matplotlib</dd></div><div><dt>Quality and deployment</dt><dd>GitHub Actions, pytest, Playwright, Selenium, Docker, Vercel, Render, Linux</dd></div><div><dt>Coding agents</dt><dd>Claude Code, Antigravity, Codex, OpenCode</dd></div><div><dt>Methods</dt><dd>Scrum, Kanban</dd></div><div><dt>Spoken languages</dt><dd>Portuguese (native), English (professional)</dd></div></dl>
+  <dl class="skills"><div><dt>Languages</dt><dd>Python, JavaScript, TypeScript, SQL</dd></div><div><dt>Frontend</dt><dd>React, Vite, Tailwind CSS, Three.js, HTML, CSS</dd></div><div><dt>Backend</dt><dd>Node.js, Express, FastAPI, Flask, Prisma, REST APIs</dd></div><div><dt>Data</dt><dd>PostgreSQL, SQLite, Supabase, Pandas, NumPy, Matplotlib</dd></div><div><dt>Quality and deployment</dt><dd>GitHub Actions, pytest, Playwright, Selenium, Docker, Vercel, Render, Linux</dd></div><div><dt>Artificial intelligence</dt><dd>AI API integration (Gemini) and coding agents: Claude Code, Antigravity, Codex, OpenCode</dd></div><div><dt>Methods</dt><dd>Scrum, Kanban</dd></div><div><dt>Spoken languages</dt><dd>Portuguese (native), English (professional)</dd></div></dl>
 </section>
 
 <section class="wrap block" id="contact">
@@ -108,11 +117,11 @@
   <div class="paths"><div>
     <h3>Have a job opening?</h3>
     <p>I’m looking for an internship or junior role in software development, on a team where I can solve real problems and keep growing.</p>
-    <a class="pill red" href="mailto:enriquesalesenriquesales@gmail.com?subject=Job%20opening%20for%20Enrique%20Ribeiro"><strong>Write about the job</strong></a>
+    <a class="button" href="mailto:enriquesalesenriquesales@gmail.com?subject=Job%20opening%20for%20Enrique%20Ribeiro"><strong>Write about the job</strong></a>
   </div><div>
     <h3>Have a project?</h3>
     <p>I freelance on websites and web systems, task automation, API integration, dashboards and data analysis.</p>
-    <a class="pill blue" href="mailto:enriquesalesenriquesales@gmail.com?subject=Project%20for%20Enrique%20Ribeiro"><strong>Write about the project</strong></a>
+    <a class="button" href="mailto:enriquesalesenriquesales@gmail.com?subject=Project%20for%20Enrique%20Ribeiro"><strong>Write about the project</strong></a>
   </div></div>
   <div class="reach">
     <p class="mail">enriquesalesenriquesales<wbr>@gmail.com</p>
@@ -123,6 +132,25 @@
 </section>
 </main>
 
-<footer class="wrap"><span>Enrique Ribeiro</span><span lang="en">There is no spoon.</span></footer>
+<footer class="wrap"><span>Enrique Ribeiro</span><a href="#top">Back to top</a><span lang="en">There is no spoon.</span></footer>
+
+<div class="float">
+<a id="to-top" class="button" href="#top" aria-label="Back to top" title="Back to top" hidden><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M10 18V3M3.5 9.5 10 3l6.5 6.5"/></svg></a>
+<button id="chat-open" class="button" type="button" hidden aria-expanded="false" aria-controls="chat" aria-label="Ask about me"><strong>Ask</strong></button>
+</div>
+<section id="chat" role="dialog" aria-labelledby="chat-title" hidden>
+  <header>
+    <h2 id="chat-title">Ask about Enrique</h2>
+    <button id="chat-reset" type="button" hidden>Clear</button>
+    <button id="chat-close" type="button">Close</button>
+  </header>
+  <div id="chat-log" role="log" aria-live="polite" tabindex="0" aria-label="Ask about Enrique"></div>
+  <form id="chat-form">
+    <label for="chat-input">Your question</label>
+    <div><textarea id="chat-input" rows="2" maxlength="500" placeholder="Type your question"></textarea><button id="chat-send" type="submit">Send</button></div>
+    <p>Answers come from Google Gemini and may contain mistakes. Don’t send personal data.</p>
+  </form>
+</section>
+<script type="application/json" id="chat-text">{"lang":"en","open":["Ask","about me"],"title":"Ask about Enrique","close":"Close","reset":"Clear","send":"Send","retry":"Try again","label":"Your question","placeholder":"Type your question","you":"You","bot":"Assistant","thinking":"Writing…","hello":"Hi! I’m an AI assistant, and I answer from what’s on this site. Describe your job opening or project, or pick a question.","asks":["Which technologies does he work with?","What does he do at Colégio Panorama?","I have a project. Can he help?"],"note":"Answers come from Google Gemini and may contain mistakes. Don’t send personal data.","errors":{"unavailable":"I couldn’t answer just now. Try again or write to enriquesalesenriquesales@gmail.com.","busy":"The assistant is getting too many questions right now. Try again in a minute.","too_many":"You’ve reached the question limit for now. Come back in 5 minutes or write to enriquesalesenriquesales@gmail.com.","not_configured":"The assistant is off at the moment. Write to enriquesalesenriquesales@gmail.com.","blocked":"I can’t answer that one. Try another question about Enrique’s work.","invalid":"I didn’t get that. Write a question of up to 500 characters."}}</script>
 </body>
 </html>

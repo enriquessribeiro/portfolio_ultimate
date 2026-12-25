@@ -1,5 +1,6 @@
 # Documentos pessoais (contêm telefone)
 *.pdf
+!site/cv/*.pdf
 
 # Ferramentas locais
 .claude/
@@ -8,5 +9,6 @@
 
 node_modules/
 .env*
+!.env.example
 .DS_Store
 Thumbs.db

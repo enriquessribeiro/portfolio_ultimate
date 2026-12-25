@@ -15,7 +15,9 @@ function page(t) {
   const isPt = t === pt;
   const root = isPt ? '' : '../';
   const otherHref = isPt ? 'en/index.html' : '../index.html';
-  const base = site.url.replace(/\/$/, '');
+  // Na Vercel, o endereço de produção vem do próprio ambiente.
+  const host = process.env.VERCEL_PROJECT_PRODUCTION_URL;
+  const base = (site.url || (host ? `https://${host}` : '')).replace(/\/$/, '');
   const self = `${base}/${isPt ? '' : 'en/'}`;
   const absolute = base
     ? `<link rel="canonical" href="${self}">
@@ -42,6 +44,7 @@ ${absolute}
 <link rel="preload" href="${root}fonts/mplus1-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${root}style.css">
 <script src="${root}main.js" defer></script>
+<script src="${root}chat.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">${e(t.skip)}</a>
@@ -61,11 +64,17 @@ ${absolute}
     </div>
     <div class="choice">
       <p>${e(t.hero.choose)}</p>
-      <a class="pill red" href="#experience"><strong>${e(t.hero.job[0])}</strong> <span>${e(t.hero.job[1])}</span></a>
-      <a class="pill blue" href="#projects"><strong>${e(t.hero.project[0])}</strong> <span>${e(t.hero.project[1])}</span></a>
+      <a class="button" href="#experience"><strong>${e(t.hero.job[0])}</strong> <span>${e(t.hero.job[1])}</span></a>
+      <a class="button" href="#projects"><strong>${e(t.hero.project[0])}</strong> <span>${e(t.hero.project[1])}</span></a>
     </div>
   </div>
   <button id="toggle" type="button" hidden data-pause="${e(t.pause)}" data-play="${e(t.play)}">${e(t.pause)}</button>
+</section>
+
+<section class="wrap profiles" aria-label="${e(t.profiles.title)}">
+  <a href="${site.github}"><strong>GitHub</strong><span>${e(t.profiles.github)}</span></a>
+  <a href="${site.linkedin}"><strong>LinkedIn</strong><span>${e(t.profiles.linkedin)}</span></a>
+  ${(isPt ? ['Pt', 'En'] : ['En', 'Pt']).map((k) => `<a href="${root}${site.cv[k.toLowerCase()]}" download><strong lang="${k === 'Pt' ? 'pt-BR' : 'en'}">${e(t.profiles[`cv${k}`][0])}</strong><span>${e(t.profiles[`cv${k}`][1])}</span></a>`).join('\n  ')}
 </section>
 
 <section class="wrap block" id="projects">
@@ -83,13 +92,19 @@ ${absolute}
       <p class="stack">${e(p.stack)}</p>
     </div>
   </article>`).join('\n  ')}
-  <div class="more">${t.projects.more.map((p) => `<article>
-    <h3>${e(p.name)}</h3>
-    <p>${e(p.text)}</p>
-    <p class="stack">${e(p.stack)}</p>
-    ${projectLinks(p, t)}
-  </article>`).join('')}</div>
-  <p class="links"><a href="${site.github}?tab=repositories">${e(t.projects.all)}</a></p>
+  <article class="ai-demo">
+    <div>
+      <h3>${e(t.projects.assistant.name)}</h3>
+      <p class="context">${e(t.projects.assistant.context)}</p>
+      <p>${e(t.projects.assistant.text)}</p>
+      <div class="asks">${t.chat.asks.map((q) => `<button type="button" data-ask>${e(q)}</button>`).join('')}</div>
+    </div>
+    <div class="how">
+      ${list(t.projects.assistant.points)}
+      <p class="stack">${e(t.projects.assistant.stack)}</p>
+    </div>
+  </article>
+  <p class="links all"><a href="${site.github}?tab=repositories">${e(t.projects.all)}</a></p>
 </section>
 
 <section class="field" id="experience">
@@ -110,10 +125,10 @@ ${absolute}
 
 <section class="wrap block" id="contact">
   <h2>${e(t.contact.title)}</h2>
-  <div class="paths">${[['job', 'red'], ['project', 'blue']].map(([k, color]) => `<div>
+  <div class="paths">${['job', 'project'].map((k) => `<div>
     <h3>${e(t.contact[k].title)}</h3>
     <p>${e(t.contact[k].text)}</p>
-    <a class="pill ${color}" href="mailto:${site.email}?subject=${encodeURIComponent(t.contact[k].subject)}"><strong>${e(t.contact[k].button)}</strong></a>
+    <a class="button" href="mailto:${site.email}?subject=${encodeURIComponent(t.contact[k].subject)}"><strong>${e(t.contact[k].button)}</strong></a>
   </div>`).join('')}</div>
   <div class="reach">
     <p class="mail">${site.email.replace('@', '<wbr>@')}</p>
@@ -124,7 +139,26 @@ ${absolute}
 </section>
 </main>
 
-<footer class="wrap"><span>${e(site.name)}</span><span lang="en">There is no spoon.</span></footer>
+<footer class="wrap"><span>${e(site.name)}</span><a href="#top">${e(t.toTop)}</a><span lang="en">There is no spoon.</span></footer>
+
+<div class="float">
+<a id="to-top" class="button" href="#top" aria-label="${e(t.toTop)}" title="${e(t.toTop)}" hidden><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M10 18V3M3.5 9.5 10 3l6.5 6.5"/></svg></a>
+<button id="chat-open" class="button" type="button" hidden aria-expanded="false" aria-controls="chat" aria-label="${e(t.chat.open.join(' '))}"><strong>${e(t.chat.open[0])}</strong></button>
+</div>
+<section id="chat" role="dialog" aria-labelledby="chat-title" hidden>
+  <header>
+    <h2 id="chat-title">${e(t.chat.title)}</h2>
+    <button id="chat-reset" type="button" hidden>${e(t.chat.reset)}</button>
+    <button id="chat-close" type="button">${e(t.chat.close)}</button>
+  </header>
+  <div id="chat-log" role="log" aria-live="polite" tabindex="0" aria-label="${e(t.chat.title)}"></div>
+  <form id="chat-form">
+    <label for="chat-input">${e(t.chat.label)}</label>
+    <div><textarea id="chat-input" rows="2" maxlength="500" placeholder="${e(t.chat.placeholder)}"></textarea><button id="chat-send" type="submit">${e(t.chat.send)}</button></div>
+    <p>${e(t.chat.note)}</p>
+  </form>
+</section>
+<script type="application/json" id="chat-text">${JSON.stringify(t.chat).replace(/</g, '\\u003c')}</script>
 </body>
 </html>
 `;

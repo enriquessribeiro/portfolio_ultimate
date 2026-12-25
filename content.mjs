@@ -1,20 +1,20 @@
 // Todo o texto do site fica aqui. Depois de editar, rode: node build.mjs
 
 export const site = {
-  // Preencha com o endereço final (ex.: 'https://enriqueribeiro.vercel.app') para
-  // ativar a imagem de prévia no LinkedIn/WhatsApp e a ligação PT/EN no Google.
+  // Endereço usado na imagem de prévia (LinkedIn/WhatsApp) e na ligação PT/EN no Google.
+  // Na Vercel é preenchido sozinho; preencha aqui só para forçar outro domínio.
   url: '',
   name: 'Enrique Ribeiro',
   email: 'enriquesalesenriquesales@gmail.com',
   linkedin: 'https://www.linkedin.com/in/enriquessribeiro',
   github: 'https://github.com/enriquessribeiro',
+  // Gerados por cv.mjs
+  cv: { pt: 'cv/Curriculo_Enrique_Ribeiro.pdf', en: 'cv/Enrique_Ribeiro_Resume.pdf' },
 };
 
 const links = {
   spherex: { demo: 'https://enriquessribeiro.github.io/spherex-viewer/', code: 'https://github.com/enriquessribeiro/spherex-viewer' },
   cars: { demo: 'https://car-battles.vercel.app' },
-  nanami: { code: 'https://github.com/enriquessribeiro/nanami-site' },
-  navehub: { demo: 'https://navehubfe.vercel.app', front: 'https://github.com/enriquessribeiro/navehub_fe', back: 'https://github.com/enriquessribeiro/navehub_backend' },
 };
 
 export const pt = {
@@ -26,6 +26,8 @@ export const pt = {
   other: { label: 'English', lang: 'en' },
   pause: 'Pausar animação',
   play: 'Retomar animação',
+  profiles: { title: 'Perfis e currículo', github: 'Ver meus projetos', linkedin: 'Ver meu perfil', cvPt: ['Currículo', 'Baixar PDF em português'], cvEn: ['Resume', 'Baixar PDF em inglês'] },
+  toTop: 'Voltar ao topo',
   hero: {
     title: 'Enrique Ribeiro, Software Engineer & AI',
     text: 'Transformo processos manuais em sistemas e automações. Estudo Engenharia de Computação no IFPB e trabalho com desenvolvimento e TI no Colégio Panorama, em Campina Grande, PB.',
@@ -35,7 +37,7 @@ export const pt = {
   },
   projects: {
     title: 'Projetos',
-    demo: 'Abrir site', code: 'Ver código', front: 'Código do frontend', back: 'Código do backend',
+    demo: 'Abrir site', code: 'Ver código',
     featured: [
       {
         name: 'SPHEREx Viewer', context: 'NASA Space Apps Challenge 2026', img: 'spherex-pt.jpg', size: [1440, 900],
@@ -58,16 +60,16 @@ export const pt = {
         stack: 'React, TypeScript, Three.js, Tailwind, Supabase, PostgreSQL, Playwright', links: links.cars,
       },
     ],
-    more: [
-      {
-        name: 'Nanami', text: 'Loja completa com catálogo, fechamento do pedido pelo WhatsApp e painel administrativo próprio, com login e envio de fotos.',
-        stack: 'React, Vite, Tailwind, Express, SQLite, Docker', links: links.nanami,
-      },
-      {
-        name: 'NaveHub', text: 'Plataforma de estudos com questões, redação e painel de desempenho para o aluno.',
-        stack: 'React, TypeScript, Supabase, Express, Prisma, PostgreSQL', links: links.navehub,
-      },
-    ],
+    assistant: {
+      name: 'Assistente de IA', context: 'Integrado a este site com a API do Gemini',
+      text: 'Um chatbot que responde a recrutadores e clientes sobre meu trabalho, em português e inglês. Escolha uma pergunta e teste agora:',
+      points: [
+        'Responde com base no conteúdo do site e indica meu e-mail quando não sabe',
+        'A chave da API fica só no servidor, e a resposta aparece enquanto é escrita',
+        'Limite de uso por visitante, tratamento de erros e testes automatizados',
+      ],
+      stack: 'JavaScript, Node.js, API do Gemini, Claude Code',
+    },
     all: 'Ver todos no GitHub',
   },
   experience: {
@@ -97,7 +99,7 @@ export const pt = {
       ['Backend', 'Node.js, Express, FastAPI, Flask, Prisma, APIs REST'],
       ['Dados', 'PostgreSQL, SQLite, Supabase, Pandas, NumPy, Matplotlib'],
       ['Qualidade e deploy', 'GitHub Actions, pytest, Playwright, Selenium, Docker, Vercel, Render, Linux'],
-      ['Agentes de código', 'Claude Code, Antigravity, Codex, OpenCode'],
+      ['Inteligência artificial', 'Integração com APIs de IA (Gemini) e agentes de código: Claude Code, Antigravity, Codex, OpenCode'],
       ['Métodos', 'Scrum, Kanban'],
       ['Idiomas', 'Português (nativo), inglês (profissional)'],
     ],
@@ -116,6 +118,25 @@ export const pt = {
     },
     copy: 'Copiar e-mail', copied: 'E-mail copiado', copyFail: 'Não foi possível copiar. Selecione o endereço e copie.',
   },
+  chat: {
+    lang: 'pt',
+    open: ['Perguntar', 'sobre mim'],
+    title: 'Pergunte sobre o Enrique',
+    close: 'Fechar', reset: 'Limpar', send: 'Enviar', retry: 'Tentar de novo',
+    label: 'Sua pergunta', placeholder: 'Escreva sua pergunta',
+    you: 'Você', bot: 'Assistente', thinking: 'Escrevendo…',
+    hello: 'Oi! Sou um assistente de IA e respondo com base no que está neste site. Descreva sua vaga ou projeto, ou escolha uma pergunta.',
+    asks: ['Com quais tecnologias ele trabalha?', 'O que ele faz no Colégio Panorama?', 'Tenho um projeto. Ele pode ajudar?'],
+    note: 'Respostas do Google Gemini, que podem conter erros. Não envie dados pessoais.',
+    errors: {
+      unavailable: `Não consegui responder agora. Tente de novo ou escreva para ${site.email}.`,
+      busy: 'O assistente recebeu perguntas demais agora. Tente de novo em um minuto.',
+      too_many: `Você chegou ao limite de perguntas por enquanto. Volte em 5 minutos ou escreva para ${site.email}.`,
+      not_configured: `O assistente está desligado no momento. Escreva para ${site.email}.`,
+      blocked: 'Não posso responder a essa pergunta. Tente outra sobre o trabalho do Enrique.',
+      invalid: 'Não entendi a mensagem. Escreva uma pergunta de até 500 caracteres.',
+    },
+  },
 };
 
 export const en = {
@@ -127,6 +148,8 @@ export const en = {
   other: { label: 'Português', lang: 'pt-BR' },
   pause: 'Pause animation',
   play: 'Resume animation',
+  profiles: { title: 'Profiles and resume', github: 'See my projects', linkedin: 'See my profile', cvPt: ['Currículo', 'Download PDF in Portuguese'], cvEn: ['Resume', 'Download PDF in English'] },
+  toTop: 'Back to top',
   hero: {
     title: 'Enrique Ribeiro, Software Engineer & AI',
     text: 'I turn manual processes into software and automation. I study Computer Engineering at IFPB and work in software development and IT at Colégio Panorama, a school in Campina Grande, Brazil.',
@@ -136,7 +159,7 @@ export const en = {
   },
   projects: {
     title: 'Projects',
-    demo: 'Open site', code: 'View code', front: 'Frontend code', back: 'Backend code',
+    demo: 'Open site', code: 'View code',
     featured: [
       {
         name: 'SPHEREx Viewer', context: 'NASA Space Apps Challenge 2026', img: 'spherex-en.jpg', size: [1440, 900],
@@ -159,16 +182,16 @@ export const en = {
         stack: 'React, TypeScript, Three.js, Tailwind, Supabase, PostgreSQL, Playwright', links: links.cars,
       },
     ],
-    more: [
-      {
-        name: 'Nanami', text: 'Full-stack store with a product catalog, WhatsApp checkout and its own admin dashboard, with login and photo uploads.',
-        stack: 'React, Vite, Tailwind, Express, SQLite, Docker', links: links.nanami,
-      },
-      {
-        name: 'NaveHub', text: 'Study platform with practice questions, essay writing and a performance dashboard for students.',
-        stack: 'React, TypeScript, Supabase, Express, Prisma, PostgreSQL', links: links.navehub,
-      },
-    ],
+    assistant: {
+      name: 'AI assistant', context: 'Built into this site with the Gemini API',
+      text: 'A chatbot that answers recruiters and clients about my work, in English and Portuguese. Pick a question and try it now:',
+      points: [
+        'Answers from the site’s content and points to my email when it doesn’t know',
+        'The API key stays on the server, and replies appear as they are written',
+        'Per-visitor usage limit, error handling and automated tests',
+      ],
+      stack: 'JavaScript, Node.js, Gemini API, Claude Code',
+    },
     all: 'See everything on GitHub',
   },
   experience: {
@@ -198,7 +221,7 @@ export const en = {
       ['Backend', 'Node.js, Express, FastAPI, Flask, Prisma, REST APIs'],
       ['Data', 'PostgreSQL, SQLite, Supabase, Pandas, NumPy, Matplotlib'],
       ['Quality and deployment', 'GitHub Actions, pytest, Playwright, Selenium, Docker, Vercel, Render, Linux'],
-      ['Coding agents', 'Claude Code, Antigravity, Codex, OpenCode'],
+      ['Artificial intelligence', 'AI API integration (Gemini) and coding agents: Claude Code, Antigravity, Codex, OpenCode'],
       ['Methods', 'Scrum, Kanban'],
       ['Spoken languages', 'Portuguese (native), English (professional)'],
     ],
@@ -216,5 +239,24 @@ export const en = {
       button: 'Write about the project', subject: 'Project for Enrique Ribeiro',
     },
     copy: 'Copy email', copied: 'Email copied', copyFail: 'Could not copy. Select the address and copy it.',
+  },
+  chat: {
+    lang: 'en',
+    open: ['Ask', 'about me'],
+    title: 'Ask about Enrique',
+    close: 'Close', reset: 'Clear', send: 'Send', retry: 'Try again',
+    label: 'Your question', placeholder: 'Type your question',
+    you: 'You', bot: 'Assistant', thinking: 'Writing…',
+    hello: 'Hi! I’m an AI assistant, and I answer from what’s on this site. Describe your job opening or project, or pick a question.',
+    asks: ['Which technologies does he work with?', 'What does he do at Colégio Panorama?', 'I have a project. Can he help?'],
+    note: 'Answers come from Google Gemini and may contain mistakes. Don’t send personal data.',
+    errors: {
+      unavailable: `I couldn’t answer just now. Try again or write to ${site.email}.`,
+      busy: 'The assistant is getting too many questions right now. Try again in a minute.',
+      too_many: `You’ve reached the question limit for now. Come back in 5 minutes or write to ${site.email}.`,
+      not_configured: `The assistant is off at the moment. Write to ${site.email}.`,
+      blocked: 'I can’t answer that one. Try another question about Enrique’s work.',
+      invalid: 'I didn’t get that. Write a question of up to 500 characters.',
+    },
   },
 };
