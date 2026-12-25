@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Enrique Ribeiro, Software Engineer &amp; AI</title>
+<meta name="description" content="Software Engineer &amp; AI in Campina Grande, Brazil. Web systems, automation and dashboards with Node.js, React, Python and PostgreSQL.">
+<meta name="theme-color" content="#000000">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Enrique Ribeiro, Software Engineer &amp; AI">
+<meta property="og:description" content="Software Engineer &amp; AI in Campina Grande, Brazil. Web systems, automation and dashboards with Node.js, React, Python and PostgreSQL.">
+
+<link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../fonts/mplus1-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../style.css">
+<script src="../main.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top wrap">
+  <a class="brand" href="#main">Enrique Ribeiro</a>
+  <nav><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#contact">Contact</a></nav>
+  <a class="lang" href="../index.html" lang="pt-BR" hreflang="pt-BR">Português</a>
+</header>
+
+<main id="main">
+<section class="hero">
+  <canvas id="rain" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <div>
+      <h1>Enrique Ribeiro, Software Engineer &amp; AI</h1>
+      <p>I turn manual processes into software and automation. I study Computer Engineering at IFPB and work in software development and IT at Colégio Panorama, a school in Campina Grande, Brazil.</p>
+    </div>
+    <div class="choice">
+      <p>What brings you here?</p>
+      <a class="pill red" href="#experience"><strong>I have a job opening</strong> <span>See my experience</span></a>
+      <a class="pill blue" href="#projects"><strong>I have a project</strong> <span>See what I’ve built</span></a>
+    </div>
+  </div>
+  <button id="toggle" type="button" hidden data-pause="Pause animation" data-play="Resume animation">Pause animation</button>
+</section>
+
+<section class="wrap block" id="projects">
+  <h2>Projects</h2>
+  <article class="featured">
+    <a class="shot" href="https://enriquessribeiro.github.io/spherex-viewer/" tabindex="-1" aria-hidden="true"><img src="../img/spherex-en.jpg" width="1440" height="900" alt="" loading="lazy"></a>
+    <div class="about">
+      <h3>SPHEREx Viewer</h3>
+      <p class="context">NASA Space Apps Challenge 2026</p>
+      <p>Turns real images from NASA’s SPHEREx telescope into a short movie of the sky, so anyone can see what moved or changed brightness.</p>
+      <p class="links"><a href="https://enriquessribeiro.github.io/spherex-viewer/" aria-label="Open site: SPHEREx Viewer">Open site</a><a href="https://github.com/enriquessribeiro/spherex-viewer" aria-label="View code: SPHEREx Viewer">View code</a></p>
+    </div>
+    <div class="how">
+      <ul><li>Python pipeline that queries NASA’s archive, aligns hundreds of exposures and stacks them by epoch</li><li>More than 170 automated tests, and scientific validation to within 0.2 pixel on known targets</li><li>Updates itself every 3 days and publishes only when the science tests pass</li></ul>
+      <p class="stack">Python, Astropy, NumPy, FastAPI, TypeScript, Vite, GitHub Actions</p>
+    </div>
+  </article>
+  <article class="featured">
+    <a class="shot" href="https://car-battles.vercel.app" tabindex="-1" aria-hidden="true"><img src="../img/car-battles.jpg" width="1200" height="630" alt="" loading="lazy"></a>
+    <div class="about">
+      <h3>Car Battles</h3>
+      <p class="context">Study project, live in production</p>
+      <p>A voting platform where two real cars face off for 4 days. The score is revealed only after you vote.</p>
+      <p class="links"><a href="https://car-battles.vercel.app" aria-label="Open site: Car Battles">Open site</a></p>
+    </div>
+    <div class="how">
+      <ul><li>3D scene with cars generated in code from real dimensions</li><li>Voting rules enforced in the database itself, with RLS, triggers and scheduled jobs</li><li>Passwordless login, end-to-end tests in CI, monitoring and encrypted daily backups</li></ul>
+      <p class="stack">React, TypeScript, Three.js, Tailwind, Supabase, PostgreSQL, Playwright</p>
+    </div>
+  </article>
+  <div class="more"><article>
+    <h3>Nanami</h3>
+    <p>Full-stack store with a product catalog, WhatsApp checkout and its own admin dashboard, with login and photo uploads.</p>
+    <p class="stack">React, Vite, Tailwind, Express, SQLite, Docker</p>
+    <p class="links"><a href="https://github.com/enriquessribeiro/nanami-site" aria-label="View code: Nanami">View code</a></p>
+  </article><article>
+    <h3>NaveHub</h3>
+    <p>Study platform with practice questions, essay writing and a performance dashboard for students.</p>
+    <p class="stack">React, TypeScript, Supabase, Express, Prisma, PostgreSQL</p>
+    <p class="links"><a href="https://navehubfe.vercel.app" aria-label="Open site: NaveHub">Open site</a><a href="https://github.com/enriquessribeiro/navehub_fe" aria-label="Frontend code: NaveHub">Frontend code</a><a href="https://github.com/enriquessribeiro/navehub_backend" aria-label="Backend code: NaveHub">Backend code</a></p>
+  </article></div>
+  <p class="links"><a href="https://github.com/enriquessribeiro?tab=repositories">See everything on GitHub</a></p>
+</section>
+
+<section class="field" id="experience">
+  <div class="wrap">
+  <h2>Experience and education</h2>
+  <article class="job">
+    <h3>Software Development and IT Intern</h3>
+    <p class="context">Colégio Panorama, Campina Grande, Brazil. May 2026 to present.</p>
+    <div class="wins"><div><h4>Online re-enrollment for more than 1,000 students</h4><p>Helped develop the school’s first online re-enrollment system, with integrated contracts, e-signature and payments, reducing the administrative and academic staff’s workload during enrollment season.</p></div><div><h4>Invoice pipeline runtime cut by more than 50%</h4><p>Made the data processing more efficient and ran its steps in parallel.</p></div><div><h4>Tests and metrics for enrollment</h4><p>Set up CI on GitHub Actions, global error handling and a dashboard that maps enrollments by neighborhood.</p></div><div><h4>Accounts Payable dashboard</h4><p>Designed the UI, business rules and charts for managing large volumes of installments.</p></div><div><h4>Internal systems</h4><p>Built features and fixes across the financial, administrative and academic modules.</p></div></div>
+  </article>
+  <article class="job">
+    <h3>B.S. in Computer Engineering</h3>
+    <p class="context">Federal Institute of Paraíba (IFPB). Feb 2026 to Dec 2030 (expected).</p>
+    <p>Additional certification: Introduction to Cybersecurity.</p>
+  </article>
+  </div>
+</section>
+
+<section class="wrap block" id="skills">
+  <h2>Skills</h2>
+  <dl class="skills"><div><dt>Languages</dt><dd>Python, JavaScript, TypeScript, SQL</dd></div><div><dt>Frontend</dt><dd>React, Vite, Tailwind CSS, Three.js, HTML, CSS</dd></div><div><dt>Backend</dt><dd>Node.js, Express, FastAPI, Flask, Prisma, REST APIs</dd></div><div><dt>Data</dt><dd>PostgreSQL, SQLite, Supabase, Pandas, NumPy, Matplotlib</dd></div><div><dt>Quality and deployment</dt><dd>GitHub Actions, pytest, Playwright, Selenium, Docker, Vercel, Render, Linux</dd></div><div><dt>Coding agents</dt><dd>Claude Code, Antigravity, Codex, OpenCode</dd></div><div><dt>Methods</dt><dd>Scrum, Kanban</dd></div><div><dt>Spoken languages</dt><dd>Portuguese (native), English (professional)</dd></div></dl>
+</section>
+
+<section class="wrap block" id="contact">
+  <h2>Contact</h2>
+  <div class="paths"><div>
+    <h3>Have a job opening?</h3>
+    <p>I’m looking for an internship or junior role in software development, on a team where I can solve real problems and keep growing.</p>
+    <a class="pill red" href="mailto:enriquesalesenriquesales@gmail.com?subject=Job%20opening%20for%20Enrique%20Ribeiro"><strong>Write about the job</strong></a>
+  </div><div>
+    <h3>Have a project?</h3>
+    <p>I freelance on websites and web systems, task automation, API integration, dashboards and data analysis.</p>
+    <a class="pill blue" href="mailto:enriquesalesenriquesales@gmail.com?subject=Project%20for%20Enrique%20Ribeiro"><strong>Write about the project</strong></a>
+  </div></div>
+  <div class="reach">
+    <p class="mail">enriquesalesenriquesales<wbr>@gmail.com</p>
+    <button id="copy" type="button" data-email="enriquesalesenriquesales@gmail.com" data-done="Email copied" data-fail="Could not copy. Select the address and copy it.">Copy email</button>
+    <p class="links"><a href="https://www.linkedin.com/in/enriquessribeiro">LinkedIn</a><a href="https://github.com/enriquessribeiro">GitHub</a></p>
+    <p id="copied" role="status"></p>
+  </div>
+</section>
+</main>
+
+<footer class="wrap"><span>Enrique Ribeiro</span><span lang="en">There is no spoon.</span></footer>
+</body>
+</html>

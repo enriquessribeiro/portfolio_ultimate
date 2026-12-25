@@ -1,0 +1,12 @@
+# Documentos pessoais (contêm telefone)
+*.pdf
+
+# Ferramentas locais
+.claude/
+.impeccable/*
+!.impeccable/config.json
+
+node_modules/
+.env*
+.DS_Store
+Thumbs.db
