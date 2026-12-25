@@ -1,25 +1,13 @@
 // Função de servidor do chat (Vercel em produção, dev.mjs no computador).
 // A chave do Gemini só existe aqui: o navegador nunca a recebe.
 import { buildInstructions } from '../assistant.mjs';
+import { clientIp, createLimiter, fail, sameOrigin } from '../server.mjs';
 
 const API = 'https://generativelanguage.googleapis.com/v1beta/interactions?alt=sse';
 const MAX_MESSAGE = 500; // caracteres por pergunta
 const MAX_REPLY = 2000; // caracteres por resposta reenviada no histórico
 const MAX_TURNS = 12; // mensagens lembradas
-const LIMIT = { count: 12, windowMs: 5 * 60_000 }; // perguntas por visitante
-
-// Vale por instância do servidor: segura abuso casual, não um ataque distribuído.
-const visits = new Map();
-
-function limited(ip, now = Date.now()) {
-  if (visits.size > 5000) visits.clear();
-  const recent = (visits.get(ip) || []).filter((t) => now - t < LIMIT.windowMs);
-  if (recent.length >= LIMIT.count) return true;
-  visits.set(ip, [...recent, now]);
-  return false;
-}
-
-const fail = (status, code) => Response.json({ error: code }, { status, headers: { 'Cache-Control': 'no-store' } });
+const limited = createLimiter(12, 5 * 60_000); // perguntas por visitante, a cada 5 minutos
 
 function parse(body) {
   const messages = body?.messages;
@@ -81,10 +69,7 @@ function translate(code, status) {
 }
 
 export async function POST(request) {
-  // Só o próprio site pode usar o chat pelo navegador.
-  const origin = request.headers.get('origin');
-  const host = request.headers.get('x-forwarded-host') || request.headers.get('host');
-  if (!origin || !URL.canParse(origin) || new URL(origin).host !== host) return fail(403, 'forbidden');
+  if (!sameOrigin(request)) return fail(403, 'forbidden');
 
   const raw = await request.text();
   if (raw.length > 60_000) return fail(413, 'invalid');
@@ -98,8 +83,7 @@ export async function POST(request) {
     return fail(503, 'not_configured');
   }
 
-  const ip = request.headers.get('x-real-ip') || request.headers.get('x-forwarded-for')?.split(',')[0].trim() || 'local';
-  if (limited(ip)) return fail(429, 'too_many');
+  if (limited(clientIp(request))) return fail(429, 'too_many');
 
   let response;
   try {

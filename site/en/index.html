@@ -15,6 +15,7 @@
 <link rel="stylesheet" href="../style.css">
 <script src="../main.js" defer></script>
 <script src="../chat.js" defer></script>
+<script src="../contact.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -117,12 +118,24 @@
   <div class="paths"><div>
     <h3>Have a job opening?</h3>
     <p>I’m looking for an internship or junior role in software development, on a team where I can solve real problems and keep growing.</p>
-    <a class="button" href="mailto:enriquesalesenriquesales@gmail.com?subject=Job%20opening%20for%20Enrique%20Ribeiro"><strong>Write about the job</strong></a>
+    <a class="button" data-topic="job" href="mailto:enriquesalesenriquesales@gmail.com?subject=Job%20opening%20for%20Enrique%20Ribeiro"><strong>Write about the job</strong></a>
   </div><div>
     <h3>Have a project?</h3>
     <p>I freelance on websites and web systems, task automation, API integration, dashboards and data analysis.</p>
-    <a class="button" href="mailto:enriquesalesenriquesales@gmail.com?subject=Project%20for%20Enrique%20Ribeiro"><strong>Write about the project</strong></a>
+    <a class="button" data-topic="project" href="mailto:enriquesalesenriquesales@gmail.com?subject=Project%20for%20Enrique%20Ribeiro"><strong>Write about the project</strong></a>
   </div></div>
+  <form id="write" novalidate hidden>
+    <h3>Write to me</h3>
+    <label for="write-email">Your email</label>
+    <input id="write-email" name="email" type="email" autocomplete="email" maxlength="254" required aria-describedby="email-hint write-status">
+    <p id="email-hint" aria-live="polite"></p>
+    <label for="write-message">Your message</label>
+    <textarea id="write-message" name="message" rows="6" maxlength="3000" required aria-describedby="write-status"></textarea>
+    <input class="trap" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <div><button class="button" type="submit">Send message</button><p>I only use your email to reply.</p></div>
+    <p id="write-status" role="status"></p>
+  </form>
+  <script type="application/json" id="write-text">{"title":"Write to me","email":"Your email","message":"Your message","send":"Send message","sending":"Sending…","note":"I only use your email to reply.","placeholders":{"job":"Tell me about the job: company, tasks, location and hours","project":"Tell me about the project: what you need and by when"},"suggest":"Did you mean","fallback":"Open in my email app","subject":"Contact from your portfolio","sent":"Message sent! I’ll reply to {email}.","errors":{"email":"Check your email. The format is name@company.com.","domain":"That address can’t receive email. Check the part after the @.","message":"Write a message of 10 to 3,000 characters.","too_many":"You’ve sent several messages already. Try again in an hour or use your email.","unavailable":"I couldn’t send it just now. Your message is still here."},"to":"enriquesalesenriquesales@gmail.com"}</script>
   <div class="reach">
     <p class="mail">enriquesalesenriquesales<wbr>@gmail.com</p>
     <button id="copy" type="button" data-email="enriquesalesenriquesales@gmail.com" data-done="Email copied" data-fail="Could not copy. Select the address and copy it.">Copy email</button>

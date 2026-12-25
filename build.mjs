@@ -45,6 +45,7 @@ ${absolute}
 <link rel="stylesheet" href="${root}style.css">
 <script src="${root}main.js" defer></script>
 <script src="${root}chat.js" defer></script>
+<script src="${root}contact.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">${e(t.skip)}</a>
@@ -128,8 +129,20 @@ ${absolute}
   <div class="paths">${['job', 'project'].map((k) => `<div>
     <h3>${e(t.contact[k].title)}</h3>
     <p>${e(t.contact[k].text)}</p>
-    <a class="button" href="mailto:${site.email}?subject=${encodeURIComponent(t.contact[k].subject)}"><strong>${e(t.contact[k].button)}</strong></a>
+    <a class="button" data-topic="${k}" href="mailto:${site.email}?subject=${encodeURIComponent(t.contact[k].subject)}"><strong>${e(t.contact[k].button)}</strong></a>
   </div>`).join('')}</div>
+  <form id="write" novalidate hidden>
+    <h3>${e(t.contact.form.title)}</h3>
+    <label for="write-email">${e(t.contact.form.email)}</label>
+    <input id="write-email" name="email" type="email" autocomplete="email" maxlength="254" required aria-describedby="email-hint write-status">
+    <p id="email-hint" aria-live="polite"></p>
+    <label for="write-message">${e(t.contact.form.message)}</label>
+    <textarea id="write-message" name="message" rows="6" maxlength="3000" required aria-describedby="write-status"></textarea>
+    <input class="trap" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <div><button class="button" type="submit">${e(t.contact.form.send)}</button><p>${e(t.contact.form.note)}</p></div>
+    <p id="write-status" role="status"></p>
+  </form>
+  <script type="application/json" id="write-text">${JSON.stringify({ ...t.contact.form, to: site.email }).replace(/</g, '\\u003c')}</script>
   <div class="reach">
     <p class="mail">${site.email.replace('@', '<wbr>@')}</p>
     <button id="copy" type="button" data-email="${site.email}" data-done="${e(t.contact.copied)}" data-fail="${e(t.contact.copyFail)}">${e(t.contact.copy)}</button>

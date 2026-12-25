@@ -14,7 +14,7 @@ export function buildInstructions(lang) {
     aiProject: { ...t.projects.assistant, text: 'This very chatbot, built into the portfolio site.' },
     experienceAndEducation: t.experience.items,
     skills: Object.fromEntries(t.skills.rows),
-    contact: { email: site.email, linkedin: site.linkedin, github: site.github, resume: 'PDF downloads in Portuguese and English near the top of this page' },
+    contact: { form: 'Message form in the Contact section of this page', email: site.email, linkedin: site.linkedin, github: site.github, resume: 'PDF downloads in Portuguese and English near the top of this page' },
   };
 
   return `You are the assistant on ${site.name}'s portfolio website. Visitors are recruiters and potential freelance clients. Help them find out whether Enrique fits what they need.

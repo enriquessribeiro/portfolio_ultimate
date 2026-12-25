@@ -13,14 +13,14 @@ Site pessoal em português e inglês, com um assistente de IA que responde sobre
 
 Requer Node.js 22 ou mais recente.
 
-1. Copie `.env.example` para `.env` e cole sua [chave do Gemini](https://aistudio.google.com/apikey). Sem ela, o site funciona e só o chat fica desligado.
+1. Copie `.env.example` para `.env` e cole sua [chave do Gemini](https://aistudio.google.com/apikey). Para o formulário de contato, cole também uma chave do [Resend](https://resend.com/api-keys). Sem as chaves, o site funciona e só o chat e o envio ficam desligados.
 2. Rode `node dev.mjs` e abra http://localhost:4173.
 
 | Comando | O que faz |
 |---|---|
 | `node build.mjs` | Gera as páginas em `site/` a partir de `content.mjs` |
 | `node cv.mjs` | Gera os currículos em PDF (precisa do Chrome ou do Edge) |
-| `node --test` | Roda os testes da API do chat |
+| `node --test` | Roda os testes das funções de servidor |
 
 ## Estrutura
 
@@ -30,10 +30,11 @@ Requer Node.js 22 ou mais recente.
 | `site/main.js` | Chuva de código e partículas do nome |
 | `site/chat.js` | Janela da conversa |
 | `api/chat.js` | Função de servidor: validação, limite de uso e chamada ao Gemini |
+| `api/contact.js` | Formulário de contato: checagem do domínio do e-mail e envio pelo Resend |
 | `assistant.mjs` | Regras e fatos que o assistente recebe |
 
 ## Publicação
 
-Importe o repositório na Vercel e cadastre `GEMINI_API_KEY` nas variáveis de ambiente. O `vercel.json` já traz o resto.
+Importe o repositório na Vercel e cadastre `GEMINI_API_KEY` e `RESEND_API_KEY` nas variáveis de ambiente. O `vercel.json` já traz o resto.
 
 Desenvolvido com o Claude Code. Fontes M PLUS 1 e M PLUS 1 Code sob a licença OFL.
