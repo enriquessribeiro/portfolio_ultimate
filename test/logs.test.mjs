@@ -70,3 +70,11 @@ test('painel exige a senha certa e limita tentativas', async () => {
   for (let i = 0; i < 16; i++) await call(logs, { password: 'x' });
   assert.equal((await call(logs, { password: PASSWORD })).status, 429);
 });
+
+test('acha o banco com prefixo no nome das variáveis', async () => {
+  delete process.env.KV_REST_API_URL;
+  delete process.env.KV_REST_API_TOKEN;
+  assert.equal((await call(logs, { password: PASSWORD })).status, 503);
+  Object.assign(process.env, { PFDB_KV_REST_API_URL: 'http://redis.test', PFDB_KV_REST_API_TOKEN: 't' });
+  try { assert.equal((await call(logs, { password: PASSWORD })).status, 200); } finally { delete process.env.PFDB_KV_REST_API_URL; delete process.env.PFDB_KV_REST_API_TOKEN; }
+});

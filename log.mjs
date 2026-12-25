@@ -5,9 +5,16 @@ export const QUESTION_DAYS = 30; // perguntas e respostas são apagadas depois d
 const COUNT_DAYS = 400;
 const MAX_QUESTIONS = 300; // por dia
 
-const url = () => (process.env.KV_REST_API_URL || process.env.UPSTASH_REDIS_REST_URL || '').trim().replace(/\/$/, '');
-const token = () => (process.env.KV_REST_API_TOKEN || process.env.UPSTASH_REDIS_REST_TOKEN || '').trim();
-export const logReady = () => !!(url() && token());
+// A Vercel pode pôr um prefixo no nome das variáveis (ex.: PFDB_KV_REST_API_URL).
+function database() {
+  for (const [name, value] of Object.entries(process.env)) {
+    if (!/(^|_)(KV_REST_API|UPSTASH_REDIS_REST)_URL$/.test(name) || !value?.trim()) continue;
+    const token = process.env[name.replace(/_URL$/, '_TOKEN')]?.trim();
+    if (token) return { url: value.trim().replace(/\/$/, ''), token };
+  }
+  return null;
+}
+export const logReady = () => !!database();
 
 // Testes no computador ficam separados dos acessos de verdade.
 const key = (kind, day) => `${process.env.VERCEL_ENV === 'production' ? 'log' : 'log-dev'}:${kind}:${day}`;
@@ -15,10 +22,11 @@ const calendar = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Fortaleza
 export const dayOf = (time) => calendar.format(time);
 
 async function redis(commands) {
-  const response = await fetch(`${url()}/pipeline`, {
+  const { url, token } = database();
+  const response = await fetch(`${url}/pipeline`, {
     method: 'POST',
     signal: AbortSignal.timeout(3000),
-    headers: { Authorization: `Bearer ${token()}`, 'Content-Type': 'application/json' },
+    headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
     body: JSON.stringify(commands),
   });
   if (!response.ok) throw new Error(`HTTP ${response.status}`);
